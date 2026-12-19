@@ -71,4 +71,74 @@ reportList=[
 $('safetyAlert').classList.toggle('hidden',safe==='no'||safe==='skip');$('safetyAlert').textContent=safety;tab=0;renderReport()}
 function renderReport(){$('tabs').innerHTML='';reportList.forEach((r,n)=>{let b=document.createElement('button');b.className='btn '+(n===tab?'':'secondary');b.textContent=r[0];b.onclick=()=>{tab=n;renderReport()};$('tabs').append(b)});$('report').textContent=reportList[tab][1]}
 $('makeReport').onclick=()=>{buildReports();show('result')};setLanguage('ja');$('copy').onclick=()=>{let t=reportList[tab][1];if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>$('copy').textContent='コピーしました').catch(()=>prompt('コピーしてください',t));else prompt('コピーしてください',t)};$('print').onclick=()=>print();$('restart').onclick=()=>show('intro');
-</script></body></html>
+
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  let refreshing = false;
+
+  navigator.serviceWorker.addEventListener(
+    "controllerchange",
+    () => {
+      if (refreshing) {
+        window.location.reload();
+      }
+    }
+  );
+
+  navigator.serviceWorker.register("./sw.js")
+    .then((registration) => {
+
+      function askToUpdate(worker) {
+        if (!worker) return;
+
+        const accepted = window.confirm(
+          "アプリの新しいバージョンがあります。\n" +
+          "今すぐ更新しますか？\n\n" +
+          "回答中の場合は、完了してから更新してください。"
+        );
+
+        if (accepted) {
+          refreshing = true;
+          worker.postMessage({
+            type: "SKIP_WAITING"
+          });
+        }
+      }
+
+      if (
+        registration.waiting &&
+        navigator.serviceWorker.controller
+      ) {
+        askToUpdate(registration.waiting);
+      }
+
+      registration.addEventListener(
+        "updatefound",
+        () => {
+          const newWorker = registration.installing;
+          if (!newWorker) return;
+
+          newWorker.addEventListener(
+            "statechange",
+            () => {
+              if (
+                newWorker.state === "installed" &&
+                navigator.serviceWorker.controller
+              ) {
+                askToUpdate(newWorker);
+              }
+            }
+          );
+        }
+      );
+
+      registration.update().catch(() => {});
+    })
+    .catch((error) => {
+      console.error("更新確認エラー:", error);
+    });
+}
+</script>
+</body>
+</html>
