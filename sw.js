@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "all-is-mental-v2";
+const CACHE_NAME = "all-is-mental-v3";
 
 const CORE_ASSETS = [
   "./",
@@ -13,8 +13,14 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
   );
+});
+
+// 利用者が更新を承認した場合だけ切り替える
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 // 古いキャッシュを削除
