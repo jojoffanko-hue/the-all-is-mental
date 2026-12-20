@@ -1,9 +1,9 @@
-
-const CACHE_NAME = "all-is-mental-v3";
+const CACHE_NAME = "all-is-mental-v4";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./knowledge.js",
   "./manifest.webmanifest",
   "./icon.svg"
 ];
