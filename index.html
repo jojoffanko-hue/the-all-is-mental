@@ -258,7 +258,11 @@ function initKnowledge() {
   renderRecommendations();
   renderSearch();
 }function renderReport(){$('tabs').innerHTML='';reportList.forEach((r,n)=>{let b=document.createElement('button');b.className='btn '+(n===tab?'':'secondary');b.textContent=r[0];b.onclick=()=>{tab=n;renderReport()};$('tabs').append(b)});$('report').textContent=reportList[tab][1]}
-$('makeReport').onclick=()=>{buildReports();show('result')};setLanguage('ja');$('copy').onclick=()=>{let t=reportList[tab][1];if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>$('copy').textContent='コピーしました').catch(()=>prompt('コピーしてください',t));else prompt('コピーしてください',t)};$('print').onclick=()=>print();$('restart').onclick=()=>show('intro');
+$('makeReport').onclick=()=>{
+  buildReports();
+  show('result');
+  initKnowledge();
+};setLanguage('ja');$('copy').onclick=()=>{let t=reportList[tab][1];if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>$('copy').textContent='コピーしました').catch(()=>prompt('コピーしてください',t));else prompt('コピーしてください',t)};$('print').onclick=()=>print();$('restart').onclick=()=>show('intro');
 
 </script>
 <script>
