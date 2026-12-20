@@ -101,7 +101,163 @@ reportList=[
 
 ];
 $('safetyAlert').classList.toggle('hidden',safe==='no'||safe==='skip');$('safetyAlert').textContent=safety;tab=0;renderReport()}
-function renderReport(){$('tabs').innerHTML='';reportList.forEach((r,n)=>{let b=document.createElement('button');b.className='btn '+(n===tab?'':'secondary');b.textContent=r[0];b.onclick=()=>{tab=n;renderReport()};$('tabs').append(b)});$('report').textContent=reportList[tab][1]}
+function renderReport(){function initKnowledge() {
+  const articles = window.KNOWLEDGE_ARTICLES || [];
+  const categories = window.KNOWLEDGE_CATEGORIES || [];
+
+  const category = $('knowledgeCategory');
+  const search = $('knowledgeSearch');
+  const results = $('knowledgeResults');
+  const recommended = $('knowledgeRecommended');
+  const detail = $('knowledgeDetail');
+
+  if (!articles.length) {
+    recommended.textContent = '知識データを読み込めませんでした。';
+    return;
+  }
+
+  if (!category.dataset.ready) {
+    categories.forEach(name => {
+      const option = document.createElement('option');
+      option.value = name;
+      option.textContent = name;
+      category.append(option);
+    });
+
+    category.addEventListener('change', renderSearch);
+    search.addEventListener('input', renderSearch);
+    category.dataset.ready = '1';
+  }
+
+  function showArticle(article) {
+    detail.innerHTML = '';
+
+    const title = document.createElement('h3');
+    title.textContent = article.title;
+    detail.append(title);
+
+    const summary = document.createElement('p');
+    summary.textContent = article.summary;
+    detail.append(summary);
+
+    (article.body || []).forEach(text => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      detail.append(p);
+    });
+
+    const actionTitle = document.createElement('h4');
+    actionTitle.textContent = '実践できること';
+    detail.append(actionTitle);
+
+    (article.actions || []).forEach(text => {
+      const p = document.createElement('p');
+      p.textContent = '・' + text;
+      detail.append(p);
+    });
+
+    const caution = document.createElement('p');
+    caution.textContent = '注意点：' + article.caution;
+    detail.append(caution);
+
+    const source = document.createElement('p');
+    source.textContent = '参考資料：' + article.source;
+    detail.append(source);
+
+    if (article.url) {
+      const link = document.createElement('a');
+      link.href = article.url;
+      link.textContent = '参考資料を確認する';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      detail.append(link);
+    }
+
+    detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function makeCard(article, target) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn secondary';
+    button.style.display = 'block';
+    button.style.width = '100%';
+    button.style.margin = '8px 0';
+    button.style.textAlign = 'left';
+    button.textContent = article.title + '　›';
+
+    button.addEventListener('click', () => {
+      showArticle(article);
+    });
+
+    const p = document.createElement('p');
+    p.textContent = article.summary;
+    p.className = 'small';
+
+    target.append(button, p);
+  }
+
+  function renderSearch() {
+    results.innerHTML = '';
+
+    const word = search.value.trim().toLowerCase();
+    const selectedCategory = category.value;
+
+    const filtered = articles.filter(article => {
+      const categoryMatch =
+        !selectedCategory || article.category === selectedCategory;
+
+      const searchable = [
+        article.title,
+        article.category,
+        article.summary,
+        ...(article.keywords || []),
+        ...(article.triggers || []),
+        ...(article.body || [])
+      ].join(' ').toLowerCase();
+
+      return categoryMatch && searchable.includes(word);
+    });
+
+    if (!filtered.length) {
+      results.textContent = '該当する記事はありません。別の言葉で検索してください。';
+      return;
+    }
+
+    filtered.forEach(article => makeCard(article, results));
+  }
+
+  function renderRecommendations() {
+    recommended.innerHTML = '';
+
+    const concerns = selected('concerns');
+
+    const matched = articles.map(article => ({
+      article,
+      count: (article.triggers || []).filter(trigger =>
+        concerns.includes(trigger)
+      ).length
+    }))
+    .filter(item => item.count > 0)
+    .sort((a, b) => b.count - a.count);
+
+    const suggestions = matched.length
+      ? matched.slice(0, 5).map(item => item.article)
+      : articles.slice(0, 3);
+
+    if (!matched.length) {
+      const note = document.createElement('p');
+      note.textContent =
+        '選択された悩みに直接一致する記事がないため、基本記事を紹介します。';
+      recommended.append(note);
+    }
+
+    suggestions.forEach(article => makeCard(article, recommended));
+  }
+
+  renderRecommendations();
+  renderSearch();
+}$('tabs').innerHTML='';reportList.forEach((r,n)=>{let b=document.createElement('button');b.className='btn '+(n===tab?'':'secondary');b.textContent=r[0];b.onclick=()=>{tab=n;renderReport()};$('tabs').append(b)});$('report').textContent=reportList[tab][1]}
 $('makeReport').onclick=()=>{buildReports();show('result')};setLanguage('ja');$('copy').onclick=()=>{let t=reportList[tab][1];if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>$('copy').textContent='コピーしました').catch(()=>prompt('コピーしてください',t));else prompt('コピーしてください',t)};$('print').onclick=()=>print();$('restart').onclick=()=>show('intro');
 
 </script>
