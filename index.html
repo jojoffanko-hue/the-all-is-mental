@@ -13,7 +13,38 @@
 <div class="field"><label>困りごとはどの場面で起きる？（複数選択）</label><div id="contexts" class="choices"></div></div><div class="field"><label>生活への影響</label><select id="impact"><option>今のところ大きな支障はない</option><option>少し工夫すれば対応できる</option><option>家事・学業・仕事・人間関係に明確な支障がある</option><option>複数の生活領域に大きな支障がある</option><option>日常生活を維持すること自体が難しい</option></select></div>
 <div class="field"><label>今の困りごとはどのくらい続いていますか？</label><select id="duration"><option>数日程度</option><option>1〜2週間程度</option><option>2週間以上</option><option>数か月以上</option><option>良い時と悪い時を繰り返している</option><option>分からない</option></select></div>
 <div class="field"><label>得意なこと・強み（複数選択）</label><div id="strengths" class="choices"></div></div><div class="field"><label>自分に合う環境（複数選択）</label><div id="environments" class="choices"></div></div><div class="field"><label>今いちばん変えたいこと・助けてほしいこと</label><textarea id="priority" placeholder="例：急な予定変更を減らしたい。手順を文字で確認したい。"></textarea></div><div class="field"><label>癒し・趣味・感覚の好み（提案を個別化するための質問）</label><div class="field"><label for="flowers">見ていると落ち着くもの</label><select id="flowers"><option>花・植物（種類はまだ分からない）</option><option>桜・梅など淡い色の花</option><option>ひまわり・ガーベラなど明るい花</option><option>バラ・ユリなど香りのある花</option><option>緑の多い風景・森林</option><option>海・水辺・空</option><option>特にない／分からない</option></select></div><div class="field"><label for="music">落ち着く音・音楽</label><select id="music"><option>静かなピアノ・アコースティック</option><option>クラシック・器楽曲</option><option>自然音（雨・波・森）</option><option>ゆったりした歌・好きな曲</option><option>リズムのある音楽</option><option>無音・静寂</option><option>音に敏感で、音楽が負担になる</option><option>まだ分からない</option></select></div><div class="field"><label for="movement">取り組みやすい身体活動</label><select id="movement"><option>短い散歩・ゆっくり歩く</option><option>ストレッチ・ヨガ</option><option>自転車・水泳などの有酸素運動</option><option>筋力トレーニング</option><option>ダンス・音楽に合わせて動く</option><option>園芸・掃除など日常の活動</option><option>体調・痛み・疲労のため運動が難しい</option><option>まだ分からない</option></select></div><div class="field"><label for="hobbies">興味がある趣味（複数選択）</label><div id="hobbies" class="choices"></div></div><div class="field"><label for="sensory">避けたい刺激・負担</label><select id="sensory"><option>大きな音・人混み</option><option>強い光・画面の刺激</option><option>香り・匂い</option><option>身体接触・肌触り</option><option>予定変更・競争・時間制限</option><option>特にない／分からない</option></select></div><p class="small">好みは効果を保証するものではありません。実際に試した後の気分・疲労・睡眠の変化を記録して提案を調整します。</p></div><div class="field"><label>追加で整理したい悩み・生活課題（複数選択・任意）</label><p class="small">以下は現代社会で見られる悩みの領域です。病名や診断分類ではありません。該当するものを選んでください。</p><div id="concerns" class="choices"></div></div><div class="field"><label>医療機関に伝えたいこと（任意）</label><textarea id="medical" placeholder="症状の始まり、体調、睡眠、服薬、これまで相談したことなど"></textarea></div><div class="field"><label>安全確認：最近、自分を傷つけたい・死んでしまいたいと考えることがありますか？</label><select id="safety"><option value="no">ない</option><option value="sometimes">考えることがある</option><option value="urgent">今すぐ自分を傷つけるおそれがある／安全を保てない</option><option value="skip">回答したくない</option></select></div><div class="actions"><button class="btn secondary" id="extraBack">質問に戻る</button><button class="btn" id="makeReport">レポートを作成</button></div></section>
-<section id="result" class="panel hidden" aria-live="polite"><div class="tag">YOUR PERSONAL REPORT</div><h2>自己理解レポート</h2><div id="supportLevel" class="card"></div><div id="safetyAlert" class="notice hidden"></div><div id="kindWords" class="card"></div><p class="muted">今回の回答を整理した参考情報です。30領域の選択項目も病名・診断分類ではなく、医学的診断・重症度を示すものではありません。</p><div class="tabs" id="tabs"></div><div id="report" class="card"></div><div class="actions"><button class="btn" id="copy">レポートをコピー</button><button class="btn secondary" id="print">印刷・PDF保存</button><button class="btn secondary" id="restart">最初から</button></div></section><footer>© The All is mental · Deep beta 0.6 · 医学的診断・治療・緊急時の監視を行いません。</footer></main>
+<section id="result" class="panel hidden" aria-live="polite"><div class="tag">YOUR PERSONAL REPORT</div><h2>自己理解レポート</h2><div id="supportLevel" class="card"></div><div id="safetyAlert" class="notice hidden"></div><div id="kindWords" class="card"></div><p class="muted">今回の回答を整理した参考情報です。30領域の選択項目も病名・診断分類ではなく、医学的診断・重症度を示すものではありません。</p><div class="tabs" id="tabs"></div><div id="report" class="card"></div><div class="actions"><button class="btn" id="copy">レポートをコピー</button><button class="btn secondary" id="print">印刷・PDF保存</button><button class="btn secondary" id="restart">最初から</button></div><div id="knowledgeLibrary" class="card" style="margin-top:24px">
+  <h2>あなたのための知識ライブラリ</h2>
+  <p>自分を知り、自分に合った方法を見つけるための情報です。</p>
+
+  <h3>今回の結果に関連する記事</h3>
+  <div id="knowledgeRecommended"></div>
+
+  <hr>
+
+  <h3>カテゴリーから探す</h3>
+  <select id="knowledgeCategory" style="width:100%;padding:12px">
+    <option value="">すべてのカテゴリー</option>
+  </select>
+
+  <h3>キーワード検索</h3>
+  <input id="knowledgeSearch"
+    type="search"
+    placeholder="睡眠・ストレス・食事など"
+    style="width:100%;padding:12px">
+
+  <h3>記事一覧</h3>
+  <div id="knowledgeResults"></div>
+
+  <hr>
+
+  <div id="knowledgeDetail"></div>
+
+  <p class="small">
+    掲載情報は一般的な知識の提供を目的としています。
+    医学的診断・治療の代わりにはなりません。
+  </p>
+</div></section><footer>© The All is mental · Deep beta 0.6 · 医学的診断・治療・緊急時の監視を行いません。</footer></main>
 <script src="./knowledge.js"></script>
 <script>
 const LANG={ja:{start:'チェックを始める',purpose:'今回、整理したいこと',age:'年齢層',intro:'自分を知り、自分に合う環境を見つける。',next:'次へ',back:'戻る',make:'レポートを作成',copy:'レポートをコピー',print:'印刷・PDF保存',restart:'最初から',report:'自己理解レポート',note:'表示言語を選択できます。詳細質問・自由記述の翻訳は段階的に拡充します。'},en:{start:'Start assessment',purpose:'What would you like to understand?',age:'Age range',intro:'Understand yourself and find environments that fit you.',next:'Next',back:'Back',make:'Create reports',copy:'Copy report',print:'Print / Save PDF',restart:'Start over',report:'Self-understanding report',note:'Choose a display language. Translation of detailed questions and free-text content will be expanded in stages.'},ko:{start:'검사 시작',purpose:'이번에 정리하고 싶은 내용',age:'연령대',intro:'자신을 이해하고 자신에게 맞는 환경 찾기',next:'다음',back:'뒤로',make:'보고서 만들기',copy:'보고서 복사',print:'인쇄 / PDF 저장',restart:'처음부터',report:'자기 이해 보고서',note:'표시 언어를 선택할 수 있습니다. 상세 질문과 자유 입력 번역은 단계적으로 확대됩니다.'},zh:{start:'开始评估',purpose:'这次想梳理的内容',age:'年龄范围',intro:'了解自己，找到适合自己的环境。',next:'下一步',back:'返回',make:'生成报告',copy:'复制报告',print:'打印 / 保存 PDF',restart:'重新开始',report:'自我理解报告',note:'可选择显示语言。详细问题和自由文本的翻译将分阶段扩展。'},ru:{start:'Начать оценку',purpose:'Что вы хотите прояснить?',age:'Возраст',intro:'Понять себя и найти подходящую среду.',next:'Далее',back:'Назад',make:'Создать отчёты',copy:'Копировать отчёт',print:'Печать / Сохранить PDF',restart:'Начать заново',report:'Отчёт о самопонимании',note:'Выберите язык интерфейса. Перевод подробных вопросов и свободного текста будет расширяться поэтапно.'}};
